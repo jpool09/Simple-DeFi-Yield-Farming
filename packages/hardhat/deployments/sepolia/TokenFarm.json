@@ -1,0 +1,805 @@
+{
+  "address": "0x11FDB5D1c83956ed5eFF492b71B42e3F5724DE66",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "EnforcedPause",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ExpectedPause",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidInitialization",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotInitializing",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ReentrancyGuardReentrantCall",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "upToBlock",
+          "type": "uint256"
+        }
+      ],
+      "name": "Checkpointed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "oldValue",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newValue",
+          "type": "uint256"
+        }
+      ],
+      "name": "ClaimFeeUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "Deposit",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "FeesWithdrawn",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "version",
+          "type": "uint64"
+        }
+      ],
+      "name": "Initialized",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "Paused",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "oldValue",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newValue",
+          "type": "uint256"
+        }
+      ],
+      "name": "RewardPerBlockUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "grossAmount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "fee",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "netAmount",
+          "type": "uint256"
+        }
+      ],
+      "name": "RewardsClaimed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "Unpaused",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "Withdraw",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "NAME",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "accumulatedFees",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "claimFeeBps",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "claimRewards",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "deposit",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "contract IMintable",
+          "name": "_rewardToken",
+          "type": "address"
+        },
+        {
+          "internalType": "contract IERC20",
+          "name": "_stakeToken",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_owner",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_rewardPerBlk",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_claimFeeBps",
+          "type": "uint256"
+        }
+      ],
+      "name": "initialize",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pause",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "paused",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "rewardPerBlock",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "rewardToken",
+      "outputs": [
+        {
+          "internalType": "contract IMintable",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "newFeeBps",
+          "type": "uint256"
+        }
+      ],
+      "name": "setClaimFeeBps",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "newRewardPerBlock",
+          "type": "uint256"
+        }
+      ],
+      "name": "setRewardPerBlock",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "stakeToken",
+      "outputs": [
+        {
+          "internalType": "contract IERC20",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalStaked",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "unpause",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "users",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "staked",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "checkpoint",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "pendingRewards",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isStaking",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "withdraw",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "withdrawAll",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        }
+      ],
+      "name": "withdrawFees",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xb91309a9dcf7ab8c00dc3858cb06687806d88e5472104ca6fe5978ffac03c713",
+  "receipt": {
+    "to": null,
+    "from": "0xbFbd220Cd6b8E3d59F52CC3B488edF8E902E9bDc",
+    "contractAddress": "0x11FDB5D1c83956ed5eFF492b71B42e3F5724DE66",
+    "transactionIndex": 97,
+    "gasUsed": "1273463",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000800000000000000000000000080000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0xb9629abf0db6854fdf889614924b25a6d4a7046d76770d318e0d21d85cb8deb8",
+    "transactionHash": "0xb91309a9dcf7ab8c00dc3858cb06687806d88e5472104ca6fe5978ffac03c713",
+    "logs": [
+      {
+        "transactionIndex": 97,
+        "blockNumber": 9080552,
+        "transactionHash": "0xb91309a9dcf7ab8c00dc3858cb06687806d88e5472104ca6fe5978ffac03c713",
+        "address": "0x11FDB5D1c83956ed5eFF492b71B42e3F5724DE66",
+        "topics": [
+          "0xc7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d2"
+        ],
+        "data": "0x000000000000000000000000000000000000000000000000ffffffffffffffff",
+        "logIndex": 187,
+        "blockHash": "0xb9629abf0db6854fdf889614924b25a6d4a7046d76770d318e0d21d85cb8deb8"
+      }
+    ],
+    "blockNumber": 9080552,
+    "cumulativeGasUsed": "13408892",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [],
+  "numDeployments": 1,
+  "solcInputHash": "0ad9c974d1d44a5ad64be1c64c2db014",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.22+commit.4fc1097e\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"EnforcedPause\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ExpectedPause\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidInitialization\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NotInitializing\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ReentrancyGuardReentrantCall\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"upToBlock\",\"type\":\"uint256\"}],\"name\":\"Checkpointed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"oldValue\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newValue\",\"type\":\"uint256\"}],\"name\":\"ClaimFeeUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Deposit\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"FeesWithdrawn\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint64\",\"name\":\"version\",\"type\":\"uint64\"}],\"name\":\"Initialized\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"Paused\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"oldValue\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newValue\",\"type\":\"uint256\"}],\"name\":\"RewardPerBlockUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"grossAmount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"fee\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"netAmount\",\"type\":\"uint256\"}],\"name\":\"RewardsClaimed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"Unpaused\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Withdraw\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"NAME\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"accumulatedFees\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"claimFeeBps\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"claimRewards\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"deposit\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"contract IMintable\",\"name\":\"_rewardToken\",\"type\":\"address\"},{\"internalType\":\"contract IERC20\",\"name\":\"_stakeToken\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_owner\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"_rewardPerBlk\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_claimFeeBps\",\"type\":\"uint256\"}],\"name\":\"initialize\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pause\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"paused\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rewardPerBlock\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"rewardToken\",\"outputs\":[{\"internalType\":\"contract IMintable\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"newFeeBps\",\"type\":\"uint256\"}],\"name\":\"setClaimFeeBps\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"newRewardPerBlock\",\"type\":\"uint256\"}],\"name\":\"setRewardPerBlock\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"stakeToken\",\"outputs\":[{\"internalType\":\"contract IERC20\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalStaked\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"unpause\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"users\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"staked\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"checkpoint\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"pendingRewards\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isStaking\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"withdraw\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"withdrawAll\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"}],\"name\":\"withdrawFees\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Reward accounting is \\\"lazy\\\": updated for a user on deposit/withdraw/claim.\",\"errors\":{\"EnforcedPause()\":[{\"details\":\"The operation failed because the contract is paused.\"}],\"ExpectedPause()\":[{\"details\":\"The operation failed because the contract is not paused.\"}],\"InvalidInitialization()\":[{\"details\":\"The contract is already initialized.\"}],\"NotInitializing()\":[{\"details\":\"The contract is not initializing.\"}],\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}],\"ReentrancyGuardReentrantCall()\":[{\"details\":\"Unauthorized reentrant call.\"}]},\"events\":{\"Initialized(uint64)\":{\"details\":\"Triggered when the contract has been initialized or reinitialized.\"},\"Paused(address)\":{\"details\":\"Emitted when the pause is triggered by `account`.\"},\"Unpaused(address)\":{\"details\":\"Emitted when the pause is lifted by `account`.\"}},\"kind\":\"dev\",\"methods\":{\"constructor\":{\"custom:oz-upgrades-unsafe-allow\":\"constructor\"},\"initialize(address,address,address,uint256,uint256)\":{\"params\":{\"_claimFeeBps\":\"Fee in bps applied on reward claims (max 1000 = 10% as a safety bound)\",\"_owner\":\"Initial owner\",\"_rewardPerBlk\":\"Reward per block (e.g., 1e18 for 1 token)\",\"_rewardToken\":\"Address of reward token (IMintable or pre-funded with transfer logic if you adapt)\",\"_stakeToken\":\"Address of LP token (IERC20)\"}},\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"paused()\":{\"details\":\"Returns true if the contract is paused, and false otherwise.\"},\"renounceOwnership()\":{\"details\":\"Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner.\"},\"transferOwnership(address)\":{\"details\":\"Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.\"}},\"title\":\"Proportional Token Farm (Upgradeable)\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"notice\":\"Staking farm where rewards per block are distributed proportionally to stake share.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/TokenFarm.sol\":\"TokenFarm\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {ContextUpgradeable} from \\\"../utils/ContextUpgradeable.sol\\\";\\nimport {Initializable} from \\\"../proxy/utils/Initializable.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract OwnableUpgradeable is Initializable, ContextUpgradeable {\\n    /// @custom:storage-location erc7201:openzeppelin.storage.Ownable\\n    struct OwnableStorage {\\n        address _owner;\\n    }\\n\\n    // keccak256(abi.encode(uint256(keccak256(\\\"openzeppelin.storage.Ownable\\\")) - 1)) & ~bytes32(uint256(0xff))\\n    bytes32 private constant OwnableStorageLocation = 0x9016d09d72d40fdae2fd8ceac6b6234c7706214fd39c1cd1e609a0528c199300;\\n\\n    function _getOwnableStorage() private pure returns (OwnableStorage storage $) {\\n        assembly {\\n            $.slot := OwnableStorageLocation\\n        }\\n    }\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    function __Ownable_init(address initialOwner) internal onlyInitializing {\\n        __Ownable_init_unchained(initialOwner);\\n    }\\n\\n    function __Ownable_init_unchained(address initialOwner) internal onlyInitializing {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        OwnableStorage storage $ = _getOwnableStorage();\\n        return $._owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        OwnableStorage storage $ = _getOwnableStorage();\\n        address oldOwner = $._owner;\\n        $._owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xc163fcf9bb10138631a9ba5564df1fa25db9adff73bd9ee868a8ae1858fe093a\",\"license\":\"MIT\"},\"@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.3.0) (proxy/utils/Initializable.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev This is a base contract to aid in writing upgradeable contracts, or any kind of contract that will be deployed\\n * behind a proxy. Since proxied contracts do not make use of a constructor, it's common to move constructor logic to an\\n * external initializer function, usually called `initialize`. It then becomes necessary to protect this initializer\\n * function so it can only be called once. The {initializer} modifier provided by this contract will have this effect.\\n *\\n * The initialization functions use a version number. Once a version number is used, it is consumed and cannot be\\n * reused. This mechanism prevents re-execution of each \\\"step\\\" but allows the creation of new initialization steps in\\n * case an upgrade adds a module that needs to be initialized.\\n *\\n * For example:\\n *\\n * [.hljs-theme-light.nopadding]\\n * ```solidity\\n * contract MyToken is ERC20Upgradeable {\\n *     function initialize() initializer public {\\n *         __ERC20_init(\\\"MyToken\\\", \\\"MTK\\\");\\n *     }\\n * }\\n *\\n * contract MyTokenV2 is MyToken, ERC20PermitUpgradeable {\\n *     function initializeV2() reinitializer(2) public {\\n *         __ERC20Permit_init(\\\"MyToken\\\");\\n *     }\\n * }\\n * ```\\n *\\n * TIP: To avoid leaving the proxy in an uninitialized state, the initializer function should be called as early as\\n * possible by providing the encoded function call as the `_data` argument to {ERC1967Proxy-constructor}.\\n *\\n * CAUTION: When used with inheritance, manual care must be taken to not invoke a parent initializer twice, or to ensure\\n * that all initializers are idempotent. This is not verified automatically as constructors are by Solidity.\\n *\\n * [CAUTION]\\n * ====\\n * Avoid leaving a contract uninitialized.\\n *\\n * An uninitialized contract can be taken over by an attacker. This applies to both a proxy and its implementation\\n * contract, which may impact the proxy. To prevent the implementation contract from being used, you should invoke\\n * the {_disableInitializers} function in the constructor to automatically lock it when it is deployed:\\n *\\n * [.hljs-theme-light.nopadding]\\n * ```\\n * /// @custom:oz-upgrades-unsafe-allow constructor\\n * constructor() {\\n *     _disableInitializers();\\n * }\\n * ```\\n * ====\\n */\\nabstract contract Initializable {\\n    /**\\n     * @dev Storage of the initializable contract.\\n     *\\n     * It's implemented on a custom ERC-7201 namespace to reduce the risk of storage collisions\\n     * when using with upgradeable contracts.\\n     *\\n     * @custom:storage-location erc7201:openzeppelin.storage.Initializable\\n     */\\n    struct InitializableStorage {\\n        /**\\n         * @dev Indicates that the contract has been initialized.\\n         */\\n        uint64 _initialized;\\n        /**\\n         * @dev Indicates that the contract is in the process of being initialized.\\n         */\\n        bool _initializing;\\n    }\\n\\n    // keccak256(abi.encode(uint256(keccak256(\\\"openzeppelin.storage.Initializable\\\")) - 1)) & ~bytes32(uint256(0xff))\\n    bytes32 private constant INITIALIZABLE_STORAGE = 0xf0c57e16840df040f15088dc2f81fe391c3923bec73e23a9662efc9c229c6a00;\\n\\n    /**\\n     * @dev The contract is already initialized.\\n     */\\n    error InvalidInitialization();\\n\\n    /**\\n     * @dev The contract is not initializing.\\n     */\\n    error NotInitializing();\\n\\n    /**\\n     * @dev Triggered when the contract has been initialized or reinitialized.\\n     */\\n    event Initialized(uint64 version);\\n\\n    /**\\n     * @dev A modifier that defines a protected initializer function that can be invoked at most once. In its scope,\\n     * `onlyInitializing` functions can be used to initialize parent contracts.\\n     *\\n     * Similar to `reinitializer(1)`, except that in the context of a constructor an `initializer` may be invoked any\\n     * number of times. This behavior in the constructor can be useful during testing and is not expected to be used in\\n     * production.\\n     *\\n     * Emits an {Initialized} event.\\n     */\\n    modifier initializer() {\\n        // solhint-disable-next-line var-name-mixedcase\\n        InitializableStorage storage $ = _getInitializableStorage();\\n\\n        // Cache values to avoid duplicated sloads\\n        bool isTopLevelCall = !$._initializing;\\n        uint64 initialized = $._initialized;\\n\\n        // Allowed calls:\\n        // - initialSetup: the contract is not in the initializing state and no previous version was\\n        //                 initialized\\n        // - construction: the contract is initialized at version 1 (no reinitialization) and the\\n        //                 current contract is just being deployed\\n        bool initialSetup = initialized == 0 && isTopLevelCall;\\n        bool construction = initialized == 1 && address(this).code.length == 0;\\n\\n        if (!initialSetup && !construction) {\\n            revert InvalidInitialization();\\n        }\\n        $._initialized = 1;\\n        if (isTopLevelCall) {\\n            $._initializing = true;\\n        }\\n        _;\\n        if (isTopLevelCall) {\\n            $._initializing = false;\\n            emit Initialized(1);\\n        }\\n    }\\n\\n    /**\\n     * @dev A modifier that defines a protected reinitializer function that can be invoked at most once, and only if the\\n     * contract hasn't been initialized to a greater version before. In its scope, `onlyInitializing` functions can be\\n     * used to initialize parent contracts.\\n     *\\n     * A reinitializer may be used after the original initialization step. This is essential to configure modules that\\n     * are added through upgrades and that require initialization.\\n     *\\n     * When `version` is 1, this modifier is similar to `initializer`, except that functions marked with `reinitializer`\\n     * cannot be nested. If one is invoked in the context of another, execution will revert.\\n     *\\n     * Note that versions can jump in increments greater than 1; this implies that if multiple reinitializers coexist in\\n     * a contract, executing them in the right order is up to the developer or operator.\\n     *\\n     * WARNING: Setting the version to 2**64 - 1 will prevent any future reinitialization.\\n     *\\n     * Emits an {Initialized} event.\\n     */\\n    modifier reinitializer(uint64 version) {\\n        // solhint-disable-next-line var-name-mixedcase\\n        InitializableStorage storage $ = _getInitializableStorage();\\n\\n        if ($._initializing || $._initialized >= version) {\\n            revert InvalidInitialization();\\n        }\\n        $._initialized = version;\\n        $._initializing = true;\\n        _;\\n        $._initializing = false;\\n        emit Initialized(version);\\n    }\\n\\n    /**\\n     * @dev Modifier to protect an initialization function so that it can only be invoked by functions with the\\n     * {initializer} and {reinitializer} modifiers, directly or indirectly.\\n     */\\n    modifier onlyInitializing() {\\n        _checkInitializing();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Reverts if the contract is not in an initializing state. See {onlyInitializing}.\\n     */\\n    function _checkInitializing() internal view virtual {\\n        if (!_isInitializing()) {\\n            revert NotInitializing();\\n        }\\n    }\\n\\n    /**\\n     * @dev Locks the contract, preventing any future reinitialization. This cannot be part of an initializer call.\\n     * Calling this in the constructor of a contract will prevent that contract from being initialized or reinitialized\\n     * to any version. It is recommended to use this to lock implementation contracts that are designed to be called\\n     * through proxies.\\n     *\\n     * Emits an {Initialized} event the first time it is successfully executed.\\n     */\\n    function _disableInitializers() internal virtual {\\n        // solhint-disable-next-line var-name-mixedcase\\n        InitializableStorage storage $ = _getInitializableStorage();\\n\\n        if ($._initializing) {\\n            revert InvalidInitialization();\\n        }\\n        if ($._initialized != type(uint64).max) {\\n            $._initialized = type(uint64).max;\\n            emit Initialized(type(uint64).max);\\n        }\\n    }\\n\\n    /**\\n     * @dev Returns the highest version that has been initialized. See {reinitializer}.\\n     */\\n    function _getInitializedVersion() internal view returns (uint64) {\\n        return _getInitializableStorage()._initialized;\\n    }\\n\\n    /**\\n     * @dev Returns `true` if the contract is currently initializing. See {onlyInitializing}.\\n     */\\n    function _isInitializing() internal view returns (bool) {\\n        return _getInitializableStorage()._initializing;\\n    }\\n\\n    /**\\n     * @dev Pointer to storage slot. Allows integrators to override it with a custom storage location.\\n     *\\n     * NOTE: Consider following the ERC-7201 formula to derive storage locations.\\n     */\\n    function _initializableStorageSlot() internal pure virtual returns (bytes32) {\\n        return INITIALIZABLE_STORAGE;\\n    }\\n\\n    /**\\n     * @dev Returns a pointer to the storage namespace.\\n     */\\n    // solhint-disable-next-line var-name-mixedcase\\n    function _getInitializableStorage() private pure returns (InitializableStorage storage $) {\\n        bytes32 slot = _initializableStorageSlot();\\n        assembly {\\n            $.slot := slot\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0xdb4d24ee2c087c391d587cd17adfe5b3f9d93b3110b1388c2ab6c7c0ad1dcd05\",\"license\":\"MIT\"},\"@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\nimport {Initializable} from \\\"../proxy/utils/Initializable.sol\\\";\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract ContextUpgradeable is Initializable {\\n    function __Context_init() internal onlyInitializing {\\n    }\\n\\n    function __Context_init_unchained() internal onlyInitializing {\\n    }\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0xdbef5f0c787055227243a7318ef74c8a5a1108ca3a07f2b3a00ef67769e1e397\",\"license\":\"MIT\"},\"@openzeppelin/contracts-upgradeable/utils/PausableUpgradeable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.3.0) (utils/Pausable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {ContextUpgradeable} from \\\"../utils/ContextUpgradeable.sol\\\";\\nimport {Initializable} from \\\"../proxy/utils/Initializable.sol\\\";\\n\\n/**\\n * @dev Contract module which allows children to implement an emergency stop\\n * mechanism that can be triggered by an authorized account.\\n *\\n * This module is used through inheritance. It will make available the\\n * modifiers `whenNotPaused` and `whenPaused`, which can be applied to\\n * the functions of your contract. Note that they will not be pausable by\\n * simply including this module, only once the modifiers are put in place.\\n */\\nabstract contract PausableUpgradeable is Initializable, ContextUpgradeable {\\n    /// @custom:storage-location erc7201:openzeppelin.storage.Pausable\\n    struct PausableStorage {\\n        bool _paused;\\n    }\\n\\n    // keccak256(abi.encode(uint256(keccak256(\\\"openzeppelin.storage.Pausable\\\")) - 1)) & ~bytes32(uint256(0xff))\\n    bytes32 private constant PausableStorageLocation = 0xcd5ed15c6e187e77e9aee88184c21f4f2182ab5827cb3b7e07fbedcd63f03300;\\n\\n    function _getPausableStorage() private pure returns (PausableStorage storage $) {\\n        assembly {\\n            $.slot := PausableStorageLocation\\n        }\\n    }\\n\\n    /**\\n     * @dev Emitted when the pause is triggered by `account`.\\n     */\\n    event Paused(address account);\\n\\n    /**\\n     * @dev Emitted when the pause is lifted by `account`.\\n     */\\n    event Unpaused(address account);\\n\\n    /**\\n     * @dev The operation failed because the contract is paused.\\n     */\\n    error EnforcedPause();\\n\\n    /**\\n     * @dev The operation failed because the contract is not paused.\\n     */\\n    error ExpectedPause();\\n\\n    /**\\n     * @dev Modifier to make a function callable only when the contract is not paused.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must not be paused.\\n     */\\n    modifier whenNotPaused() {\\n        _requireNotPaused();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Modifier to make a function callable only when the contract is paused.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must be paused.\\n     */\\n    modifier whenPaused() {\\n        _requirePaused();\\n        _;\\n    }\\n\\n    function __Pausable_init() internal onlyInitializing {\\n    }\\n\\n    function __Pausable_init_unchained() internal onlyInitializing {\\n    }\\n    /**\\n     * @dev Returns true if the contract is paused, and false otherwise.\\n     */\\n    function paused() public view virtual returns (bool) {\\n        PausableStorage storage $ = _getPausableStorage();\\n        return $._paused;\\n    }\\n\\n    /**\\n     * @dev Throws if the contract is paused.\\n     */\\n    function _requireNotPaused() internal view virtual {\\n        if (paused()) {\\n            revert EnforcedPause();\\n        }\\n    }\\n\\n    /**\\n     * @dev Throws if the contract is not paused.\\n     */\\n    function _requirePaused() internal view virtual {\\n        if (!paused()) {\\n            revert ExpectedPause();\\n        }\\n    }\\n\\n    /**\\n     * @dev Triggers stopped state.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must not be paused.\\n     */\\n    function _pause() internal virtual whenNotPaused {\\n        PausableStorage storage $ = _getPausableStorage();\\n        $._paused = true;\\n        emit Paused(_msgSender());\\n    }\\n\\n    /**\\n     * @dev Returns to normal state.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must be paused.\\n     */\\n    function _unpause() internal virtual whenPaused {\\n        PausableStorage storage $ = _getPausableStorage();\\n        $._paused = false;\\n        emit Unpaused(_msgSender());\\n    }\\n}\\n\",\"keccak256\":\"0xa6bf6b7efe0e6625a9dcd30c5ddf52c4c24fe8372f37c7de9dbf5034746768d5\",\"license\":\"MIT\"},\"@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.1.0) (utils/ReentrancyGuard.sol)\\n\\npragma solidity ^0.8.20;\\nimport {Initializable} from \\\"../proxy/utils/Initializable.sol\\\";\\n\\n/**\\n * @dev Contract module that helps prevent reentrant calls to a function.\\n *\\n * Inheriting from `ReentrancyGuard` will make the {nonReentrant} modifier\\n * available, which can be applied to functions to make sure there are no nested\\n * (reentrant) calls to them.\\n *\\n * Note that because there is a single `nonReentrant` guard, functions marked as\\n * `nonReentrant` may not call one another. This can be worked around by making\\n * those functions `private`, and then adding `external` `nonReentrant` entry\\n * points to them.\\n *\\n * TIP: If EIP-1153 (transient storage) is available on the chain you're deploying at,\\n * consider using {ReentrancyGuardTransient} instead.\\n *\\n * TIP: If you would like to learn more about reentrancy and alternative ways\\n * to protect against it, check out our blog post\\n * https://blog.openzeppelin.com/reentrancy-after-istanbul/[Reentrancy After Istanbul].\\n */\\nabstract contract ReentrancyGuardUpgradeable is Initializable {\\n    // Booleans are more expensive than uint256 or any type that takes up a full\\n    // word because each write operation emits an extra SLOAD to first read the\\n    // slot's contents, replace the bits taken up by the boolean, and then write\\n    // back. This is the compiler's defense against contract upgrades and\\n    // pointer aliasing, and it cannot be disabled.\\n\\n    // The values being non-zero value makes deployment a bit more expensive,\\n    // but in exchange the refund on every call to nonReentrant will be lower in\\n    // amount. Since refunds are capped to a percentage of the total\\n    // transaction's gas, it is best to keep them low in cases like this one, to\\n    // increase the likelihood of the full refund coming into effect.\\n    uint256 private constant NOT_ENTERED = 1;\\n    uint256 private constant ENTERED = 2;\\n\\n    /// @custom:storage-location erc7201:openzeppelin.storage.ReentrancyGuard\\n    struct ReentrancyGuardStorage {\\n        uint256 _status;\\n    }\\n\\n    // keccak256(abi.encode(uint256(keccak256(\\\"openzeppelin.storage.ReentrancyGuard\\\")) - 1)) & ~bytes32(uint256(0xff))\\n    bytes32 private constant ReentrancyGuardStorageLocation = 0x9b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f00;\\n\\n    function _getReentrancyGuardStorage() private pure returns (ReentrancyGuardStorage storage $) {\\n        assembly {\\n            $.slot := ReentrancyGuardStorageLocation\\n        }\\n    }\\n\\n    /**\\n     * @dev Unauthorized reentrant call.\\n     */\\n    error ReentrancyGuardReentrantCall();\\n\\n    function __ReentrancyGuard_init() internal onlyInitializing {\\n        __ReentrancyGuard_init_unchained();\\n    }\\n\\n    function __ReentrancyGuard_init_unchained() internal onlyInitializing {\\n        ReentrancyGuardStorage storage $ = _getReentrancyGuardStorage();\\n        $._status = NOT_ENTERED;\\n    }\\n\\n    /**\\n     * @dev Prevents a contract from calling itself, directly or indirectly.\\n     * Calling a `nonReentrant` function from another `nonReentrant`\\n     * function is not supported. It is possible to prevent this from happening\\n     * by making the `nonReentrant` function external, and making it call a\\n     * `private` function that does the actual work.\\n     */\\n    modifier nonReentrant() {\\n        _nonReentrantBefore();\\n        _;\\n        _nonReentrantAfter();\\n    }\\n\\n    function _nonReentrantBefore() private {\\n        ReentrancyGuardStorage storage $ = _getReentrancyGuardStorage();\\n        // On the first call to nonReentrant, _status will be NOT_ENTERED\\n        if ($._status == ENTERED) {\\n            revert ReentrancyGuardReentrantCall();\\n        }\\n\\n        // Any calls to nonReentrant after this point will fail\\n        $._status = ENTERED;\\n    }\\n\\n    function _nonReentrantAfter() private {\\n        ReentrancyGuardStorage storage $ = _getReentrancyGuardStorage();\\n        // By storing the original value once again, a refund is triggered (see\\n        // https://eips.ethereum.org/EIPS/eip-2200)\\n        $._status = NOT_ENTERED;\\n    }\\n\\n    /**\\n     * @dev Returns true if the reentrancy guard is currently set to \\\"entered\\\", which indicates there is a\\n     * `nonReentrant` function in the call stack.\\n     */\\n    function _reentrancyGuardEntered() internal view returns (bool) {\\n        ReentrancyGuardStorage storage $ = _getReentrancyGuardStorage();\\n        return $._status == ENTERED;\\n    }\\n}\\n\",\"keccak256\":\"0x361126a17677994081cd9cb69c3f50cffff6e920d25cb7e428acdb1ae41d1866\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC20/IERC20.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.4.0) (token/ERC20/IERC20.sol)\\n\\npragma solidity >=0.4.16;\\n\\n/**\\n * @dev Interface of the ERC-20 standard as defined in the ERC.\\n */\\ninterface IERC20 {\\n    /**\\n     * @dev Emitted when `value` tokens are moved from one account (`from`) to\\n     * another (`to`).\\n     *\\n     * Note that `value` may be zero.\\n     */\\n    event Transfer(address indexed from, address indexed to, uint256 value);\\n\\n    /**\\n     * @dev Emitted when the allowance of a `spender` for an `owner` is set by\\n     * a call to {approve}. `value` is the new allowance.\\n     */\\n    event Approval(address indexed owner, address indexed spender, uint256 value);\\n\\n    /**\\n     * @dev Returns the value of tokens in existence.\\n     */\\n    function totalSupply() external view returns (uint256);\\n\\n    /**\\n     * @dev Returns the value of tokens owned by `account`.\\n     */\\n    function balanceOf(address account) external view returns (uint256);\\n\\n    /**\\n     * @dev Moves a `value` amount of tokens from the caller's account to `to`.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transfer(address to, uint256 value) external returns (bool);\\n\\n    /**\\n     * @dev Returns the remaining number of tokens that `spender` will be\\n     * allowed to spend on behalf of `owner` through {transferFrom}. This is\\n     * zero by default.\\n     *\\n     * This value changes when {approve} or {transferFrom} are called.\\n     */\\n    function allowance(address owner, address spender) external view returns (uint256);\\n\\n    /**\\n     * @dev Sets a `value` amount of tokens as the allowance of `spender` over the\\n     * caller's tokens.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * IMPORTANT: Beware that changing an allowance with this method brings the risk\\n     * that someone may use both the old and the new allowance by unfortunate\\n     * transaction ordering. One possible solution to mitigate this race\\n     * condition is to first reduce the spender's allowance to 0 and set the\\n     * desired value afterwards:\\n     * https://github.com/ethereum/EIPs/issues/20#issuecomment-263524729\\n     *\\n     * Emits an {Approval} event.\\n     */\\n    function approve(address spender, uint256 value) external returns (bool);\\n\\n    /**\\n     * @dev Moves a `value` amount of tokens from `from` to `to` using the\\n     * allowance mechanism. `value` is then deducted from the caller's\\n     * allowance.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transferFrom(address from, address to, uint256 value) external returns (bool);\\n}\\n\",\"keccak256\":\"0x74ed01eb66b923d0d0cfe3be84604ac04b76482a55f9dd655e1ef4d367f95bc2\",\"license\":\"MIT\"},\"contracts/TokenFarm.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.22;\\n\\n// NOTE: remove console import in production\\n// import \\\"hardhat/console.sol\\\";\\n\\nimport { IERC20 } from \\\"@openzeppelin/contracts/token/ERC20/IERC20.sol\\\";\\nimport { Initializable } from \\\"@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol\\\";\\nimport { OwnableUpgradeable } from \\\"@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol\\\";\\nimport { ReentrancyGuardUpgradeable } from \\\"@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol\\\";\\nimport { PausableUpgradeable } from \\\"@openzeppelin/contracts-upgradeable/utils/PausableUpgradeable.sol\\\";\\n\\ninterface IMintable {\\n    function mint(address to, uint256 amount) external;\\n}\\n\\n/**\\n * @title Proportional Token Farm (Upgradeable)\\n * @notice Staking farm where rewards per block are distributed proportionally to stake share.\\n * @dev Reward accounting is \\\"lazy\\\": updated for a user on deposit/withdraw/claim.\\n */\\ncontract TokenFarm is Initializable, OwnableUpgradeable, ReentrancyGuardUpgradeable, PausableUpgradeable {\\n    // -------------------------\\n    // Storage\\n    // -------------------------\\n\\n    string public constant NAME = \\\"Proportional Token Farm\\\";\\n\\n    IMintable public rewardToken;   // reward token (must allow TokenFarm to mint OR pre-fund and switch to transfers)\\n    IERC20    public stakeToken;    // LP token to stake (ERC20)\\n\\n    uint256 public rewardPerBlock;  // total rewards emitted per block across all stakers (in rewardToken decimals)\\n    uint256 public totalStaked;     // total staked LP tokens\\n\\n    // fee charged when claiming rewards, in basis points (100 = 1%)\\n    uint256 public claimFeeBps;     \\n    uint256 public accumulatedFees; // collected claim fees (in reward token units)\\n\\n    struct User {\\n        uint256 staked;\\n        uint256 checkpoint;      // last block accounted for this user\\n        uint256 pendingRewards;  // rewards accrued but not yet claimed\\n        bool    isStaking;\\n    }\\n\\n    mapping(address => User) public users;\\n\\n    // -------------------------\\n    // Events\\n    // -------------------------\\n\\n    event Deposit(address indexed user, uint256 amount);\\n    event Withdraw(address indexed user, uint256 amount);\\n    event RewardsClaimed(address indexed user, uint256 grossAmount, uint256 fee, uint256 netAmount);\\n    event RewardPerBlockUpdated(uint256 oldValue, uint256 newValue);\\n    event ClaimFeeUpdated(uint256 oldValue, uint256 newValue);\\n    event FeesWithdrawn(uint256 amount);\\n    event Checkpointed(address indexed user, uint256 upToBlock);\\n\\n    // -------------------------\\n    // Modifiers\\n    // -------------------------\\n\\n    modifier onlyStaker() {\\n        require(users[msg.sender].staked > 0, \\\"Not staking\\\");\\n        _;\\n    }\\n\\n    // -------------------------\\n    // Init\\n    // -------------------------\\n\\n    /// @custom:oz-upgrades-unsafe-allow constructor\\n    constructor() {\\n        _disableInitializers();\\n    }\\n\\n    /**\\n     * @param _rewardToken  Address of reward token (IMintable or pre-funded with transfer logic if you adapt)\\n     * @param _stakeToken   Address of LP token (IERC20)\\n     * @param _owner        Initial owner\\n     * @param _rewardPerBlk Reward per block (e.g., 1e18 for 1 token)\\n     * @param _claimFeeBps  Fee in bps applied on reward claims (max 1000 = 10% as a safety bound)\\n     */\\n    function initialize(\\n        IMintable _rewardToken,\\n        IERC20 _stakeToken,\\n        address _owner,\\n        uint256 _rewardPerBlk,\\n        uint256 _claimFeeBps\\n    ) external initializer {\\n        require(address(_rewardToken) != address(0), \\\"rewardToken=0\\\");\\n        require(address(_stakeToken) != address(0), \\\"stakeToken=0\\\");\\n        require(_owner != address(0), \\\"owner=0\\\");\\n        require(_claimFeeBps <= 1_000, \\\"fee too high\\\");\\n\\n        __Ownable_init(_owner);\\n        __ReentrancyGuard_init();\\n        __Pausable_init();\\n\\n        rewardToken   = _rewardToken;\\n        stakeToken    = _stakeToken;\\n        rewardPerBlock = _rewardPerBlk > 0 ? _rewardPerBlk : 1e18;\\n        claimFeeBps    = _claimFeeBps;\\n    }\\n\\n    // -------------------------\\n    // Admin\\n    // -------------------------\\n\\n    function setRewardPerBlock(uint256 newRewardPerBlock) external onlyOwner {\\n        emit RewardPerBlockUpdated(rewardPerBlock, newRewardPerBlock);\\n        rewardPerBlock = newRewardPerBlock;\\n    }\\n\\n    function setClaimFeeBps(uint256 newFeeBps) external onlyOwner {\\n        require(newFeeBps <= 1_000, \\\"fee too high\\\");\\n        emit ClaimFeeUpdated(claimFeeBps, newFeeBps);\\n        claimFeeBps = newFeeBps;\\n    }\\n\\n    function withdrawFees(address to) external onlyOwner {\\n        require(to != address(0), \\\"to=0\\\");\\n        uint256 amount = accumulatedFees;\\n        require(amount > 0, \\\"no fees\\\");\\n        accumulatedFees = 0;\\n        rewardToken.mint(to, amount); // If you prefer pre-fund/transfer model, change this to transfer\\n        emit FeesWithdrawn(amount);\\n    }\\n\\n    function pause() external onlyOwner { _pause(); }\\n    function unpause() external onlyOwner { _unpause(); }\\n\\n    // -------------------------\\n    // User actions\\n    // -------------------------\\n\\n    function deposit(uint256 amount) external nonReentrant whenNotPaused {\\n        require(amount > 0, \\\"amount=0\\\");\\n\\n        _checkpoint(msg.sender);\\n\\n        // pull tokens\\n        require(stakeToken.transferFrom(msg.sender, address(this), amount), \\\"transferFrom failed\\\");\\n\\n        users[msg.sender].staked += amount;\\n        totalStaked += amount;\\n        users[msg.sender].isStaking = true;\\n\\n        emit Deposit(msg.sender, amount);\\n    }\\n\\n    function withdraw(uint256 amount) external nonReentrant onlyStaker {\\n        require(amount > 0, \\\"amount=0\\\");\\n        User storage u = users[msg.sender];\\n        require(u.staked >= amount, \\\"insufficient staked\\\");\\n\\n        _checkpoint(msg.sender);\\n\\n        u.staked -= amount;\\n        totalStaked -= amount;\\n        if (u.staked == 0) {\\n            u.isStaking = false;\\n        }\\n\\n        require(stakeToken.transfer(msg.sender, amount), \\\"transfer failed\\\");\\n        emit Withdraw(msg.sender, amount);\\n    }\\n\\n    function withdrawAll() external nonReentrant onlyStaker {\\n        uint256 amount = users[msg.sender].staked;\\n        _checkpoint(msg.sender);\\n\\n        users[msg.sender].staked = 0;\\n        totalStaked -= amount;\\n        users[msg.sender].isStaking = false;\\n\\n        require(stakeToken.transfer(msg.sender, amount), \\\"transfer failed\\\");\\n        emit Withdraw(msg.sender, amount);\\n    }\\n\\n    function claimRewards() external nonReentrant {\\n        _checkpoint(msg.sender);\\n\\n        uint256 pending = users[msg.sender].pendingRewards;\\n        require(pending > 0, \\\"no rewards\\\");\\n\\n        users[msg.sender].pendingRewards = 0;\\n\\n        uint256 fee = (pending * claimFeeBps) / 10_000;\\n        uint256 net  = pending - fee;\\n\\n        if (fee > 0) {\\n            accumulatedFees += fee;\\n        }\\n\\n        // Mint rewards (or transfer if you adapt to pre-fund model)\\n        rewardToken.mint(msg.sender, net);\\n\\n        emit RewardsClaimed(msg.sender, pending, fee, net);\\n    }\\n\\n    // -------------------------\\n    // Internal accounting\\n    // -------------------------\\n\\n    function _checkpoint(address account) internal {\\n        User storage u = users[account];\\n\\n        uint256 last = u.checkpoint;\\n        uint256 curr = block.number;\\n\\n        // initialize checkpoint if first time\\n        if (last == 0) {\\n            u.checkpoint = curr;\\n            emit Checkpointed(account, curr);\\n            return;\\n        }\\n\\n        if (curr <= last) {\\n            return;\\n        }\\n\\n        if (u.staked > 0 && totalStaked > 0 && rewardPerBlock > 0) {\\n            uint256 blocks = curr - last;\\n            // share = u.staked / totalStaked; reward = rewardPerBlock * blocks * share\\n            uint256 share = (u.staked * 1e18) / totalStaked;\\n            uint256 reward = (rewardPerBlock * blocks * share) / 1e18;\\n            u.pendingRewards += reward;\\n        }\\n\\n        u.checkpoint = curr;\\n        emit Checkpointed(account, curr);\\n    }\\n}\\n\",\"keccak256\":\"0x6b5a1069ff197fe58aaeda54d01976f13c749474588a06cee7e54173e44defdf\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x608060405234801561001057600080fd5b5061001961001e565b6100d0565b7ff0c57e16840df040f15088dc2f81fe391c3923bec73e23a9662efc9c229c6a00805468010000000000000000900460ff161561006e5760405163f92ee8a960e01b815260040160405180910390fd5b80546001600160401b03908116146100cd5780546001600160401b0319166001600160401b0390811782556040519081527fc7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d29060200160405180910390a15b50565b611596806100df6000396000f3fe608060405234801561001057600080fd5b50600436106101425760003560e01c8063853828b6116100b8578063a87430ba1161007c578063a87430ba146102a8578063b6b55f2514610302578063bb872b4a14610315578063e5008cc814610328578063f2fde38b1461033b578063f7c618c11461034e57600080fd5b8063853828b61461020b5780638ae39cac146102135780638da5cb5b1461021c578063a3f4df7e1461024c578063a6b63eb81461029557600080fd5b8063587f5ed71161010a578063587f5ed7146101af5780635c975abb146101c6578063715018a6146101e95780637a526f4e146101f1578063817b1cd2146101fa5780638456cb591461020357600080fd5b8063164e68de146101475780632e1a7d4d1461015c578063372500ab1461016f5780633f4ba83a1461017757806351ed6a301461017f575b600080fd5b61015a6101553660046113a2565b610361565b005b61015a61016a3660046113c6565b610493565b61015a6106ca565b61015a610849565b600154610192906001600160a01b031681565b6040516001600160a01b0390911681526020015b60405180910390f35b6101b860055481565b6040519081526020016101a6565b6000805160206115218339815191525460ff1660405190151581526020016101a6565b61015a610859565b6101b860045481565b6101b860035481565b61015a61086b565b61015a61087b565b6101b860025481565b7f9016d09d72d40fdae2fd8ceac6b6234c7706214fd39c1cd1e609a0528c199300546001600160a01b0316610192565b6102886040518060400160405280601781526020017f50726f706f7274696f6e616c20546f6b656e204661726d00000000000000000081525081565b6040516101a691906113df565b61015a6102a336600461142e565b610a2b565b6102e06102b63660046113a2565b60066020526000908152604090208054600182015460028301546003909301549192909160ff1684565b60408051948552602085019390935291830152151560608201526080016101a6565b61015a6103103660046113c6565b610c94565b61015a6103233660046113c6565b610e50565b61015a6103363660046113c6565b610e99565b61015a6103493660046113a2565b610f23565b600054610192906001600160a01b031681565b610369610f5e565b6001600160a01b0381166103b15760405162461bcd60e51b81526004016103a8906020808252600490820152630746f3d360e41b604082015260600190565b60405180910390fd5b600554806103eb5760405162461bcd60e51b81526020600482015260076024820152666e6f206665657360c81b60448201526064016103a8565b60006005819055546040516340c10f1960e01b81526001600160a01b03848116600483015260248201849052909116906340c10f1990604401600060405180830381600087803b15801561043e57600080fd5b505af1158015610452573d6000803e3d6000fd5b505050507f9800e6f57aeb4360eaa72295a820a4293e1e66fbfcabcd8874ae141304a76deb8160405161048791815260200190565b60405180910390a15050565b61049b610fb9565b336000908152600660205260409020546104e55760405162461bcd60e51b815260206004820152600b60248201526a4e6f74207374616b696e6760a81b60448201526064016103a8565b600081116105205760405162461bcd60e51b81526020600482015260086024820152670616d6f756e743d360c41b60448201526064016103a8565b33600090815260066020526040902080548211156105765760405162461bcd60e51b81526020600482015260136024820152721a5b9cdd59999a58da595b9d081cdd185ad959606a1b60448201526064016103a8565b61057f33610ff1565b81816000016000828254610593919061149f565b9250508190555081600360008282546105ac919061149f565b909155505080546000036105c75760038101805460ff191690555b60015460405163a9059cbb60e01b8152336004820152602481018490526001600160a01b039091169063a9059cbb906044016020604051808303816000875af1158015610618573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061063c91906114b2565b61067a5760405162461bcd60e51b815260206004820152600f60248201526e1d1c985b9cd9995c8819985a5b1959608a1b60448201526064016103a8565b60405182815233907f884edad9ce6fa2440d8a54cc123490eb96d2768479d49ff9c7366125a94243649060200160405180910390a2506106c7600160008051602061154183398151915255565b50565b6106d2610fb9565b6106db33610ff1565b33600090815260066020526040902060020154806107285760405162461bcd60e51b815260206004820152600a6024820152696e6f207265776172647360b01b60448201526064016103a8565b3360009081526006602052604081206002018190556004546127109061074e90846114d4565b61075891906114eb565b90506000610766828461149f565b90508115610786578160056000828254610780919061150d565b90915550505b6000546040516340c10f1960e01b8152336004820152602481018390526001600160a01b03909116906340c10f1990604401600060405180830381600087803b1580156107d257600080fd5b505af11580156107e6573d6000803e3d6000fd5b505060408051868152602081018690529081018490523392507f56253d287efacdb2c4cd76dd03624a4821c1ce721d1152e8f5f5718f6087c9bf915060600160405180910390a2505050610847600160008051602061154183398151915255565b565b610851610f5e565b61084761116f565b610861610f5e565b61084760006111cf565b610873610f5e565b610847611240565b610883610fb9565b336000908152600660205260409020546108cd5760405162461bcd60e51b815260206004820152600b60248201526a4e6f74207374616b696e6760a81b60448201526064016103a8565b33600081815260066020526040902054906108e790610ff1565b3360009081526006602052604081208190556003805483929061090b90849061149f565b90915550503360008181526006602052604090819020600301805460ff19169055600154905163a9059cbb60e01b81526004810192909252602482018390526001600160a01b03169063a9059cbb906044016020604051808303816000875af115801561097c573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906109a091906114b2565b6109de5760405162461bcd60e51b815260206004820152600f60248201526e1d1c985b9cd9995c8819985a5b1959608a1b60448201526064016103a8565b60405181815233907f884edad9ce6fa2440d8a54cc123490eb96d2768479d49ff9c7366125a94243649060200160405180910390a250610847600160008051602061154183398151915255565b6000610a35611289565b805490915060ff600160401b820416159067ffffffffffffffff16600081158015610a5d5750825b905060008267ffffffffffffffff166001148015610a7a5750303b155b905081158015610a88575080155b15610aa65760405163f92ee8a960e01b815260040160405180910390fd5b845467ffffffffffffffff191660011785558315610ad057845460ff60401b1916600160401b1785555b6001600160a01b038a16610b165760405162461bcd60e51b815260206004820152600d60248201526c0726577617264546f6b656e3d3609c1b60448201526064016103a8565b6001600160a01b038916610b5b5760405162461bcd60e51b815260206004820152600c60248201526b07374616b65546f6b656e3d360a41b60448201526064016103a8565b6001600160a01b038816610b9b5760405162461bcd60e51b815260206004820152600760248201526606f776e65723d360cc1b60448201526064016103a8565b6103e8861115610bdc5760405162461bcd60e51b815260206004820152600c60248201526b0cccaca40e8dede40d0d2ced60a31b60448201526064016103a8565b610be5886112b4565b610bed6112c5565b610bf56112d5565b600080546001600160a01b03808d166001600160a01b03199283161790925560018054928c169290911691909117905586610c3857670de0b6b3a7640000610c3a565b865b60025560048690558315610c8857845460ff60401b19168555604051600181527fc7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d29060200160405180910390a15b50505050505050505050565b610c9c610fb9565b610ca46112dd565b60008111610cdf5760405162461bcd60e51b81526020600482015260086024820152670616d6f756e743d360c41b60448201526064016103a8565b610ce833610ff1565b6001546040516323b872dd60e01b8152336004820152306024820152604481018390526001600160a01b03909116906323b872dd906064016020604051808303816000875af1158015610d3f573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610d6391906114b2565b610da55760405162461bcd60e51b81526020600482015260136024820152721d1c985b9cd9995c919c9bdb4819985a5b1959606a1b60448201526064016103a8565b3360009081526006602052604081208054839290610dc490849061150d565b925050819055508060036000828254610ddd919061150d565b90915550503360008181526006602052604090819020600301805460ff19166001179055517fe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c90610e319084815260200190565b60405180910390a26106c7600160008051602061154183398151915255565b610e58610f5e565b60025460408051918252602082018390527f842e6f2b482c6f39924c8be7b71d40631362ef78f833f0371ceb2649edc5fb10910160405180910390a1600255565b610ea1610f5e565b6103e8811115610ee25760405162461bcd60e51b815260206004820152600c60248201526b0cccaca40e8dede40d0d2ced60a31b60448201526064016103a8565b60045460408051918252602082018390527f3c4e14c3f450a320de9683e5ffeec6e95e4e02755f862e36ff6f8f6c21086f60910160405180910390a1600455565b610f2b610f5e565b6001600160a01b038116610f5557604051631e4fbdf760e01b8152600060048201526024016103a8565b6106c7816111cf565b33610f907f9016d09d72d40fdae2fd8ceac6b6234c7706214fd39c1cd1e609a0528c199300546001600160a01b031690565b6001600160a01b0316146108475760405163118cdaa760e01b81523360048201526024016103a8565b600080516020611541833981519152805460011901610feb57604051633ee5aeb560e01b815260040160405180910390fd5b60029055565b6001600160a01b038116600090815260066020526040812060018101549091439082900361106557600183018190556040518181526001600160a01b038516907f99d35d310c9c945374857b12c5aacd15c228347336e834aede361cb66f176d34906020015b60405180910390a250505050565b8181116110725750505050565b82541580159061108457506000600354115b801561109257506000600254115b156111195760006110a3838361149f565b60035485549192506000916110c090670de0b6b3a76400006114d4565b6110ca91906114eb565b90506000670de0b6b3a764000082846002546110e691906114d4565b6110f091906114d4565b6110fa91906114eb565b905080866002016000828254611110919061150d565b90915550505050505b600183018190556040518181526001600160a01b038516907f99d35d310c9c945374857b12c5aacd15c228347336e834aede361cb66f176d3490602001611057565b600160008051602061154183398151915255565b61117761130e565b600080516020611521833981519152805460ff191681557f5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa335b6040516001600160a01b03909116815260200160405180910390a150565b7f9016d09d72d40fdae2fd8ceac6b6234c7706214fd39c1cd1e609a0528c19930080546001600160a01b031981166001600160a01b03848116918217845560405192169182907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e090600090a3505050565b6112486112dd565b600080516020611521833981519152805460ff191660011781557f62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258336111b1565b6000807ff0c57e16840df040f15088dc2f81fe391c3923bec73e23a9662efc9c229c6a005b92915050565b6112bc61133e565b6106c781611363565b6112cd61133e565b61084761136b565b61084761133e565b6000805160206115218339815191525460ff16156108475760405163d93c066560e01b815260040160405180910390fd5b6000805160206115218339815191525460ff1661084757604051638dfc202b60e01b815260040160405180910390fd5b611346611373565b61084757604051631afcd79f60e31b815260040160405180910390fd5b610f2b61133e565b61115b61133e565b600061137d611289565b54600160401b900460ff16919050565b6001600160a01b03811681146106c757600080fd5b6000602082840312156113b457600080fd5b81356113bf8161138d565b9392505050565b6000602082840312156113d857600080fd5b5035919050565b60006020808352835180602085015260005b8181101561140d578581018301518582016040015282016113f1565b506000604082860101526040601f19601f8301168501019250505092915050565b600080600080600060a0868803121561144657600080fd5b85356114518161138d565b945060208601356114618161138d565b935060408601356114718161138d565b94979396509394606081013594506080013592915050565b634e487b7160e01b600052601160045260246000fd5b818103818111156112ae576112ae611489565b6000602082840312156114c457600080fd5b815180151581146113bf57600080fd5b80820281158282048414176112ae576112ae611489565b60008261150857634e487b7160e01b600052601260045260246000fd5b500490565b808201808211156112ae576112ae61148956fecd5ed15c6e187e77e9aee88184c21f4f2182ab5827cb3b7e07fbedcd63f033009b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f00a264697066735822122053dac9a749a86a37c04124d0e72a198861acbfffcc11927a2ef9f182c95396f564736f6c63430008160033",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b50600436106101425760003560e01c8063853828b6116100b8578063a87430ba1161007c578063a87430ba146102a8578063b6b55f2514610302578063bb872b4a14610315578063e5008cc814610328578063f2fde38b1461033b578063f7c618c11461034e57600080fd5b8063853828b61461020b5780638ae39cac146102135780638da5cb5b1461021c578063a3f4df7e1461024c578063a6b63eb81461029557600080fd5b8063587f5ed71161010a578063587f5ed7146101af5780635c975abb146101c6578063715018a6146101e95780637a526f4e146101f1578063817b1cd2146101fa5780638456cb591461020357600080fd5b8063164e68de146101475780632e1a7d4d1461015c578063372500ab1461016f5780633f4ba83a1461017757806351ed6a301461017f575b600080fd5b61015a6101553660046113a2565b610361565b005b61015a61016a3660046113c6565b610493565b61015a6106ca565b61015a610849565b600154610192906001600160a01b031681565b6040516001600160a01b0390911681526020015b60405180910390f35b6101b860055481565b6040519081526020016101a6565b6000805160206115218339815191525460ff1660405190151581526020016101a6565b61015a610859565b6101b860045481565b6101b860035481565b61015a61086b565b61015a61087b565b6101b860025481565b7f9016d09d72d40fdae2fd8ceac6b6234c7706214fd39c1cd1e609a0528c199300546001600160a01b0316610192565b6102886040518060400160405280601781526020017f50726f706f7274696f6e616c20546f6b656e204661726d00000000000000000081525081565b6040516101a691906113df565b61015a6102a336600461142e565b610a2b565b6102e06102b63660046113a2565b60066020526000908152604090208054600182015460028301546003909301549192909160ff1684565b60408051948552602085019390935291830152151560608201526080016101a6565b61015a6103103660046113c6565b610c94565b61015a6103233660046113c6565b610e50565b61015a6103363660046113c6565b610e99565b61015a6103493660046113a2565b610f23565b600054610192906001600160a01b031681565b610369610f5e565b6001600160a01b0381166103b15760405162461bcd60e51b81526004016103a8906020808252600490820152630746f3d360e41b604082015260600190565b60405180910390fd5b600554806103eb5760405162461bcd60e51b81526020600482015260076024820152666e6f206665657360c81b60448201526064016103a8565b60006005819055546040516340c10f1960e01b81526001600160a01b03848116600483015260248201849052909116906340c10f1990604401600060405180830381600087803b15801561043e57600080fd5b505af1158015610452573d6000803e3d6000fd5b505050507f9800e6f57aeb4360eaa72295a820a4293e1e66fbfcabcd8874ae141304a76deb8160405161048791815260200190565b60405180910390a15050565b61049b610fb9565b336000908152600660205260409020546104e55760405162461bcd60e51b815260206004820152600b60248201526a4e6f74207374616b696e6760a81b60448201526064016103a8565b600081116105205760405162461bcd60e51b81526020600482015260086024820152670616d6f756e743d360c41b60448201526064016103a8565b33600090815260066020526040902080548211156105765760405162461bcd60e51b81526020600482015260136024820152721a5b9cdd59999a58da595b9d081cdd185ad959606a1b60448201526064016103a8565b61057f33610ff1565b81816000016000828254610593919061149f565b9250508190555081600360008282546105ac919061149f565b909155505080546000036105c75760038101805460ff191690555b60015460405163a9059cbb60e01b8152336004820152602481018490526001600160a01b039091169063a9059cbb906044016020604051808303816000875af1158015610618573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061063c91906114b2565b61067a5760405162461bcd60e51b815260206004820152600f60248201526e1d1c985b9cd9995c8819985a5b1959608a1b60448201526064016103a8565b60405182815233907f884edad9ce6fa2440d8a54cc123490eb96d2768479d49ff9c7366125a94243649060200160405180910390a2506106c7600160008051602061154183398151915255565b50565b6106d2610fb9565b6106db33610ff1565b33600090815260066020526040902060020154806107285760405162461bcd60e51b815260206004820152600a6024820152696e6f207265776172647360b01b60448201526064016103a8565b3360009081526006602052604081206002018190556004546127109061074e90846114d4565b61075891906114eb565b90506000610766828461149f565b90508115610786578160056000828254610780919061150d565b90915550505b6000546040516340c10f1960e01b8152336004820152602481018390526001600160a01b03909116906340c10f1990604401600060405180830381600087803b1580156107d257600080fd5b505af11580156107e6573d6000803e3d6000fd5b505060408051868152602081018690529081018490523392507f56253d287efacdb2c4cd76dd03624a4821c1ce721d1152e8f5f5718f6087c9bf915060600160405180910390a2505050610847600160008051602061154183398151915255565b565b610851610f5e565b61084761116f565b610861610f5e565b61084760006111cf565b610873610f5e565b610847611240565b610883610fb9565b336000908152600660205260409020546108cd5760405162461bcd60e51b815260206004820152600b60248201526a4e6f74207374616b696e6760a81b60448201526064016103a8565b33600081815260066020526040902054906108e790610ff1565b3360009081526006602052604081208190556003805483929061090b90849061149f565b90915550503360008181526006602052604090819020600301805460ff19169055600154905163a9059cbb60e01b81526004810192909252602482018390526001600160a01b03169063a9059cbb906044016020604051808303816000875af115801561097c573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906109a091906114b2565b6109de5760405162461bcd60e51b815260206004820152600f60248201526e1d1c985b9cd9995c8819985a5b1959608a1b60448201526064016103a8565b60405181815233907f884edad9ce6fa2440d8a54cc123490eb96d2768479d49ff9c7366125a94243649060200160405180910390a250610847600160008051602061154183398151915255565b6000610a35611289565b805490915060ff600160401b820416159067ffffffffffffffff16600081158015610a5d5750825b905060008267ffffffffffffffff166001148015610a7a5750303b155b905081158015610a88575080155b15610aa65760405163f92ee8a960e01b815260040160405180910390fd5b845467ffffffffffffffff191660011785558315610ad057845460ff60401b1916600160401b1785555b6001600160a01b038a16610b165760405162461bcd60e51b815260206004820152600d60248201526c0726577617264546f6b656e3d3609c1b60448201526064016103a8565b6001600160a01b038916610b5b5760405162461bcd60e51b815260206004820152600c60248201526b07374616b65546f6b656e3d360a41b60448201526064016103a8565b6001600160a01b038816610b9b5760405162461bcd60e51b815260206004820152600760248201526606f776e65723d360cc1b60448201526064016103a8565b6103e8861115610bdc5760405162461bcd60e51b815260206004820152600c60248201526b0cccaca40e8dede40d0d2ced60a31b60448201526064016103a8565b610be5886112b4565b610bed6112c5565b610bf56112d5565b600080546001600160a01b03808d166001600160a01b03199283161790925560018054928c169290911691909117905586610c3857670de0b6b3a7640000610c3a565b865b60025560048690558315610c8857845460ff60401b19168555604051600181527fc7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d29060200160405180910390a15b50505050505050505050565b610c9c610fb9565b610ca46112dd565b60008111610cdf5760405162461bcd60e51b81526020600482015260086024820152670616d6f756e743d360c41b60448201526064016103a8565b610ce833610ff1565b6001546040516323b872dd60e01b8152336004820152306024820152604481018390526001600160a01b03909116906323b872dd906064016020604051808303816000875af1158015610d3f573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610d6391906114b2565b610da55760405162461bcd60e51b81526020600482015260136024820152721d1c985b9cd9995c919c9bdb4819985a5b1959606a1b60448201526064016103a8565b3360009081526006602052604081208054839290610dc490849061150d565b925050819055508060036000828254610ddd919061150d565b90915550503360008181526006602052604090819020600301805460ff19166001179055517fe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c90610e319084815260200190565b60405180910390a26106c7600160008051602061154183398151915255565b610e58610f5e565b60025460408051918252602082018390527f842e6f2b482c6f39924c8be7b71d40631362ef78f833f0371ceb2649edc5fb10910160405180910390a1600255565b610ea1610f5e565b6103e8811115610ee25760405162461bcd60e51b815260206004820152600c60248201526b0cccaca40e8dede40d0d2ced60a31b60448201526064016103a8565b60045460408051918252602082018390527f3c4e14c3f450a320de9683e5ffeec6e95e4e02755f862e36ff6f8f6c21086f60910160405180910390a1600455565b610f2b610f5e565b6001600160a01b038116610f5557604051631e4fbdf760e01b8152600060048201526024016103a8565b6106c7816111cf565b33610f907f9016d09d72d40fdae2fd8ceac6b6234c7706214fd39c1cd1e609a0528c199300546001600160a01b031690565b6001600160a01b0316146108475760405163118cdaa760e01b81523360048201526024016103a8565b600080516020611541833981519152805460011901610feb57604051633ee5aeb560e01b815260040160405180910390fd5b60029055565b6001600160a01b038116600090815260066020526040812060018101549091439082900361106557600183018190556040518181526001600160a01b038516907f99d35d310c9c945374857b12c5aacd15c228347336e834aede361cb66f176d34906020015b60405180910390a250505050565b8181116110725750505050565b82541580159061108457506000600354115b801561109257506000600254115b156111195760006110a3838361149f565b60035485549192506000916110c090670de0b6b3a76400006114d4565b6110ca91906114eb565b90506000670de0b6b3a764000082846002546110e691906114d4565b6110f091906114d4565b6110fa91906114eb565b905080866002016000828254611110919061150d565b90915550505050505b600183018190556040518181526001600160a01b038516907f99d35d310c9c945374857b12c5aacd15c228347336e834aede361cb66f176d3490602001611057565b600160008051602061154183398151915255565b61117761130e565b600080516020611521833981519152805460ff191681557f5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa335b6040516001600160a01b03909116815260200160405180910390a150565b7f9016d09d72d40fdae2fd8ceac6b6234c7706214fd39c1cd1e609a0528c19930080546001600160a01b031981166001600160a01b03848116918217845560405192169182907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e090600090a3505050565b6112486112dd565b600080516020611521833981519152805460ff191660011781557f62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258336111b1565b6000807ff0c57e16840df040f15088dc2f81fe391c3923bec73e23a9662efc9c229c6a005b92915050565b6112bc61133e565b6106c781611363565b6112cd61133e565b61084761136b565b61084761133e565b6000805160206115218339815191525460ff16156108475760405163d93c066560e01b815260040160405180910390fd5b6000805160206115218339815191525460ff1661084757604051638dfc202b60e01b815260040160405180910390fd5b611346611373565b61084757604051631afcd79f60e31b815260040160405180910390fd5b610f2b61133e565b61115b61133e565b600061137d611289565b54600160401b900460ff16919050565b6001600160a01b03811681146106c757600080fd5b6000602082840312156113b457600080fd5b81356113bf8161138d565b9392505050565b6000602082840312156113d857600080fd5b5035919050565b60006020808352835180602085015260005b8181101561140d578581018301518582016040015282016113f1565b506000604082860101526040601f19601f8301168501019250505092915050565b600080600080600060a0868803121561144657600080fd5b85356114518161138d565b945060208601356114618161138d565b935060408601356114718161138d565b94979396509394606081013594506080013592915050565b634e487b7160e01b600052601160045260246000fd5b818103818111156112ae576112ae611489565b6000602082840312156114c457600080fd5b815180151581146113bf57600080fd5b80820281158282048414176112ae576112ae611489565b60008261150857634e487b7160e01b600052601260045260246000fd5b500490565b808201808211156112ae576112ae61148956fecd5ed15c6e187e77e9aee88184c21f4f2182ab5827cb3b7e07fbedcd63f033009b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f00a264697066735822122053dac9a749a86a37c04124d0e72a198861acbfffcc11927a2ef9f182c95396f564736f6c63430008160033",
+  "devdoc": {
+    "details": "Reward accounting is \"lazy\": updated for a user on deposit/withdraw/claim.",
+    "errors": {
+      "EnforcedPause()": [
+        {
+          "details": "The operation failed because the contract is paused."
+        }
+      ],
+      "ExpectedPause()": [
+        {
+          "details": "The operation failed because the contract is not paused."
+        }
+      ],
+      "InvalidInitialization()": [
+        {
+          "details": "The contract is already initialized."
+        }
+      ],
+      "NotInitializing()": [
+        {
+          "details": "The contract is not initializing."
+        }
+      ],
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ],
+      "ReentrancyGuardReentrantCall()": [
+        {
+          "details": "Unauthorized reentrant call."
+        }
+      ]
+    },
+    "events": {
+      "Initialized(uint64)": {
+        "details": "Triggered when the contract has been initialized or reinitialized."
+      },
+      "Paused(address)": {
+        "details": "Emitted when the pause is triggered by `account`."
+      },
+      "Unpaused(address)": {
+        "details": "Emitted when the pause is lifted by `account`."
+      }
+    },
+    "kind": "dev",
+    "methods": {
+      "constructor": {
+        "custom:oz-upgrades-unsafe-allow": "constructor"
+      },
+      "initialize(address,address,address,uint256,uint256)": {
+        "params": {
+          "_claimFeeBps": "Fee in bps applied on reward claims (max 1000 = 10% as a safety bound)",
+          "_owner": "Initial owner",
+          "_rewardPerBlk": "Reward per block (e.g., 1e18 for 1 token)",
+          "_rewardToken": "Address of reward token (IMintable or pre-funded with transfer logic if you adapt)",
+          "_stakeToken": "Address of LP token (IERC20)"
+        }
+      },
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "paused()": {
+        "details": "Returns true if the contract is paused, and false otherwise."
+      },
+      "renounceOwnership()": {
+        "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+      },
+      "transferOwnership(address)": {
+        "details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+      }
+    },
+    "title": "Proportional Token Farm (Upgradeable)",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "notice": "Staking farm where rewards per block are distributed proportionally to stake share.",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 1844,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "rewardToken",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_contract(IMintable)1829"
+      },
+      {
+        "astId": 1847,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "stakeToken",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_contract(IERC20)1675"
+      },
+      {
+        "astId": 1849,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "rewardPerBlock",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1851,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "totalStaked",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1853,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "claimFeeBps",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1855,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "accumulatedFees",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1869,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "users",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_mapping(t_address,t_struct(User)1864_storage)"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_contract(IERC20)1675": {
+        "encoding": "inplace",
+        "label": "contract IERC20",
+        "numberOfBytes": "20"
+      },
+      "t_contract(IMintable)1829": {
+        "encoding": "inplace",
+        "label": "contract IMintable",
+        "numberOfBytes": "20"
+      },
+      "t_mapping(t_address,t_struct(User)1864_storage)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => struct TokenFarm.User)",
+        "numberOfBytes": "32",
+        "value": "t_struct(User)1864_storage"
+      },
+      "t_struct(User)1864_storage": {
+        "encoding": "inplace",
+        "label": "struct TokenFarm.User",
+        "members": [
+          {
+            "astId": 1857,
+            "contract": "contracts/TokenFarm.sol:TokenFarm",
+            "label": "staked",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 1859,
+            "contract": "contracts/TokenFarm.sol:TokenFarm",
+            "label": "checkpoint",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 1861,
+            "contract": "contracts/TokenFarm.sol:TokenFarm",
+            "label": "pendingRewards",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 1863,
+            "contract": "contracts/TokenFarm.sol:TokenFarm",
+            "label": "isStaking",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_bool"
+          }
+        ],
+        "numberOfBytes": "128"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}
